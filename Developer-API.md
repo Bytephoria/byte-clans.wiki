@@ -111,7 +111,7 @@ api.clanStatisticManager().resetKs(clan);
 ByteClans fires events before and after every operation.  
 Pre events are cancellable — post events are informational.
 
-All events are located in the `team.bytephoria.byteclans.bukkitapi.events` package.
+All events are located in the `team.bytephoria.byteclans.bukkitapi.event` package.
 
 ### Clan
 
