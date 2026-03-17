@@ -37,38 +37,71 @@ final Optional<ClanMember> member = api.getClanMember(playerUUID);
 
 ---
 
+## Response Types
+
+All manager methods return either a `Response<R>` or a `ResponseContext<V, R>`:
+
+- `R` — the result enum (e.g. `ClanLeaveResult`, `ClanKickResult`)
+- `V` — the returned value when the operation produces one (e.g. the created `Clan`, the joined `ClanMember`)
+
+`ResponseContext<V, R>` extends `Response<R>` — so `result()` and `success()` are always available on both.
+```java
+// Response<R> — result only
+final Response<ClanLeaveResult> response = api.clanMemberManager().leave(member);
+response.result();   // ClanLeaveResult enum value
+response.success();  // true if SUCCESS, false otherwise
+
+// ResponseContext<V, R> — result + value
+final ResponseContext<ClanMember, ClanJoinResult> response = api.clanMemberManager().join(clanPlayer, clan);
+response.result();   // ClanJoinResult enum value
+response.success();  // true if SUCCESS, false otherwise
+response.value();    // the ClanMember that joined — only meaningful when success() is true
+```
+
+---
+
 ## Managers
 
 Managers allow you to perform operations on clans and members.
+
+### ClanManager
 ```java
-final ByteClans api = ByteClans.getAPI();
-
-// clan operations
-api.clanManager().createClan(clanPlayer, "warriors");
-api.clanManager().disbandClan(clanMember);
-
-// member operations
-api.clanMemberManager().kick(executorMember, targetMember);
-api.clanMemberManager().leave(clanMember);
-api.clanMemberManager().transferOwner(executorMember, targetMember);
-api.clanMemberManager().promote(executorMember, targetMember);
-api.clanMemberManager().demote(executorMember, targetMember);
-
-// invite operations
-api.clanInviteManager().send(executorMember, targetClanPlayer);
-api.clanInviteManager().accept(clanPlayer);
-api.clanInviteManager().decline(clanPlayer);
+final CompletableFuture<ResponseContext<Clan, ClanCreateResult>> response = api.clanManager().createClan(clanPlayer, "warriors");
+final Response<ClanDisbandResult> response = api.clanManager().disbandClan(member);
 ```
 
-All manager methods return a `ResponseContext` with a result enum that describes the outcome:
+### ClanMemberManager
 ```java
-final ResponseContext<Clan, ClanDisbandResult> response = api.clanManager().disbandClan(member);
-switch (response.result()) {
-    case SUCCESS -> // clan disbanded
-    case NOT_IN_CLAN -> // player is not in a clan
-    case INSUFFICIENT_ROLE -> // player does not have permission
-    case CANCELLED -> // cancelled by an external plugin via event
-}
+final ResponseContext<ClanMember, ClanJoinResult> response = api.clanMemberManager().join(clanPlayer, clan);
+final Response<ClanLeaveResult> response = api.clanMemberManager().leave(member);
+final Response<ClanKickResult> response = api.clanMemberManager().kick(executor, target);
+final Response<ClanTransferResult> response = api.clanMemberManager().transferOwner(executor, target);
+final Response<ClanPromoteResult> response = api.clanMemberManager().promote(executor, target);
+final Response<ClanDemoteResult> response = api.clanMemberManager().demote(executor, target);
+final Response<ClanChangeChatModeResult> response = api.clanMemberManager().changeChatMode(member, ClanChatType.CLAN);
+```
+
+### ClanInviteManager
+```java
+final ResponseContext<ClanInvitation, ClanInviteSendResult> response = api.clanInviteManager().send(executor, targetPlayer);
+final ResponseContext<ClanInvitation, ClanInviteAcceptResult> response = api.clanInviteManager().accept(clanPlayer);
+final ResponseContext<ClanInvitation, ClanInviteDeclineResult> response = api.clanInviteManager().decline(clanPlayer);
+```
+
+### ClanSettingsManager
+```java
+final Response<ClanPvPModeChangeResult> response = api.clanSettingsManager().changePvPMode(member, ClanPvPMode.FRIENDLY_FIRE);
+final Response<ClanStatusChangeResult> response = api.clanSettingsManager().changeInviteStatus(member, ClanInviteState.OPENED);
+final Response<ClanRenameDisplayResult> response = api.clanSettingsManager().renameDisplay(member, "<red>Warriors");
+```
+
+### ClanStatisticManager
+```java
+final Response<Integer> response = api.clanStatisticManager().addKills(clan, 1);
+final Response<Integer> response = api.clanStatisticManager().addDeaths(clan, 1);
+final Response<Integer> response = api.clanStatisticManager().addDeathAndResetKs(clan, 1);
+api.clanStatisticManager().addKillsAndKs(clan, 1, 1);
+api.clanStatisticManager().resetKs(clan);
 ```
 
 ---
@@ -116,22 +149,22 @@ All events are located in the `team.bytephoria.byteclans.bukkitapi.events` packa
 ### Example
 ```java
 @EventHandler
-public void onClanCreate(final ClanPostCreateAsyncEvent event) {
-    final Clan clan = event.clan();
-    final ClanPlayer creator = event.clanPlayer();
+public void onClanPostCreateAsyncEvent(final ClanPostCreateAsyncEvent createAsyncEvent) {
+    final Clan clan = createAsyncEvent.clan();
+    final ClanPlayer creator = createAsyncEvent.clanPlayer();
 }
 
 @EventHandler
-public void onClanDisband(final ClanDisbandEvent event) {
+public void onClanDisbandEvent(final ClanDisbandEvent disbandEvent) {
     if (someCondition) {
-        event.setCancelled(true);
+        disbandEvent.setCancelled(true);
     }
 }
 
 @EventHandler
-public void onMemberKick(final ClanMemberKickEvent event) {
-    final ClanMember executor = event.executor();
-    final ClanMember target = event.target();
+public void onClanMemberKickEvent(final ClanMemberKickEvent kickEvent) {
+    final ClanMember executor = kickEvent.executor();
+    final ClanMember target = kickEvent.target();
 }
 ```
 
@@ -145,7 +178,6 @@ final ByteClans api = ByteClans.getAPI();
 
 // validate clan name
 final ClanNameValidationResult result = api.clanNameValidator().validate("my clan!");
-
 switch (result) {
     case VALID -> // name is valid
     case TOO_SHORT -> // name is too short
@@ -156,7 +188,6 @@ switch (result) {
 
 // validate display name
 final ClanDisplayNameValidationResult result = api.clanDisplayNameValidator().validate("warriors", "<red>Warriors");
-
 switch (result) {
     case VALID -> // display name is valid
     case INVALID_CONTENT -> // text does not match the original clan name
