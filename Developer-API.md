@@ -117,22 +117,22 @@ All events are located in the `team.bytephoria.byteclans.bukkitapi.events` packa
 ### Example
 ```java
 @EventHandler
-public void onClanCreate(ClanPostCreateAsyncEvent event) {
-    Clan clan = event.clan();
-    ClanPlayer creator = event.clanPlayer();
+public void onClanCreate(final ClanPostCreateAsyncEvent event) {
+    final Clan clan = event.clan();
+    final ClanPlayer creator = event.clanPlayer();
 }
 
 @EventHandler
-public void onClanDisband(ClanDisbandEvent event) {
+public void onClanDisband(final ClanDisbandEvent event) {
     if (someCondition) {
         event.setCancelled(true);
     }
 }
 
 @EventHandler
-public void onMemberKick(ClanMemberKickEvent event) {
-    ClanMember executor = event.executor();
-    ClanMember target = event.target();
+public void onMemberKick(final ClanMemberKickEvent event) {
+    final ClanMember executor = event.executor();
+    final ClanMember target = event.target();
 }
 ```
 
@@ -142,10 +142,10 @@ public void onMemberKick(ClanMemberKickEvent event) {
 
 Validators allow you to check if a clan name or display name is valid before performing any operation.
 ```java
-ByteClans api = ByteClans.getAPI();
+final ByteClans api = ByteClans.getAPI();
 
 // validate clan name
-ClanNameValidationResult result = api.clanNameValidator().validate("my clan!");
+final ClanNameValidationResult result = api.clanNameValidator().validate("my clan!");
 
 switch (result) {
     case VALID -> // name is valid
@@ -156,7 +156,7 @@ switch (result) {
 }
 
 // validate display name
-ClanDisplayNameValidationResult result = api.clanDisplayNameValidator().validate("warriors", "<red>Warriors");
+final ClanDisplayNameValidationResult result = api.clanDisplayNameValidator().validate("warriors", "<red>Warriors");
 
 switch (result) {
     case VALID -> // display name is valid
