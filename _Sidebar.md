@@ -2,3 +2,4 @@
 - [Getting Started](Getting-Started)
 - [Commands & Permissions](Commands-&-Permissions)
 - [PlaceholderAPI](PlaceholderAPI)
+- [Developer API](Developer-API)
