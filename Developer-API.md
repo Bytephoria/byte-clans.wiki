@@ -28,7 +28,7 @@ final Clan clan = api.getClanByNameOrNull("warriors");
 final Optional<Clan> clan = api.getClanByName("warriors");
 
 // member
-ClanMember member = api.getClanMemberOrNull(playerUUID);
+final ClanMember member = api.getClanMemberOrNull(playerUUID);
 final Optional<ClanMember> member = api.getClanMember(playerUUID);
 ```
 
