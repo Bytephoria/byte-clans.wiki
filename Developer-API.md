@@ -63,7 +63,6 @@ api.clanInviteManager().decline(clanPlayer);
 All manager methods return a `ResponseContext` with a result enum that describes the outcome:
 ```java
 final ResponseContext<Clan, ClanDisbandResult> response = api.clanManager().disbandClan(member);
-
 switch (response.result()) {
     case SUCCESS -> // clan disbanded
     case NOT_IN_CLAN -> // player is not in a clan
