@@ -7,7 +7,7 @@ This guide will help you get ByteClans up and running on your server.
 ## Requirements
 
 - Java 21+
-- Paper 1.19+
+- Paper 1.20+
 - PlaceholderAPI (optional)
 
 ---
