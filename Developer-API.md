@@ -17,19 +17,19 @@ ByteClans api = ByteClans.getAPI();
 Lookups allow you to retrieve clan and member objects from the cache.  
 They return `null` or empty `Optional` if the player is not in a clan or the clan is not loaded.
 ```java
-ByteClans api = ByteClans.getAPI();
+final ByteClans api = ByteClans.getAPI();
 
 // by UUID
-Clan clan = api.getClanOrNull(clanUUID);
-Optional<Clan> clan = api.getClan(clanUUID);
+final Clan clan = api.getClanOrNull(clanUUID);
+final Optional<Clan> clan = api.getClan(clanUUID);
 
 // by name
-Clan clan = api.getClanByNameOrNull("warriors");
-Optional<Clan> clan = api.getClanByName("warriors");
+final Clan clan = api.getClanByNameOrNull("warriors");
+final Optional<Clan> clan = api.getClanByName("warriors");
 
 // member
 ClanMember member = api.getClanMemberOrNull(playerUUID);
-Optional<ClanMember> member = api.getClanMember(playerUUID);
+final Optional<ClanMember> member = api.getClanMember(playerUUID);
 ```
 
 > **Note:** Lookups only return data for clans that are currently loaded in memory.  
@@ -41,7 +41,7 @@ Optional<ClanMember> member = api.getClanMember(playerUUID);
 
 Managers allow you to perform operations on clans and members.
 ```java
-ByteClans api = ByteClans.getAPI();
+final ByteClans api = ByteClans.getAPI();
 
 // clan operations
 api.clanManager().createClan(clanPlayer, "warriors");
@@ -62,7 +62,7 @@ api.clanInviteManager().decline(clanPlayer);
 
 All manager methods return a `ResponseContext` with a result enum that describes the outcome:
 ```java
-ResponseContext<Clan, ClanDisbandResult> response = api.clanManager().disbandClan(member);
+final ResponseContext<Clan, ClanDisbandResult> response = api.clanManager().disbandClan(member);
 
 switch (response.result()) {
     case SUCCESS -> // clan disbanded
