@@ -1,5 +1,6 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [Configuration](Configuration)
 - [Commands & Permissions](Commands-&-Permissions)
 - [PlaceholderAPI](PlaceholderAPI)
 - [Developer API](Developer-API)
