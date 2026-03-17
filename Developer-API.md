@@ -7,7 +7,7 @@ The API is designed to be simple, consistent and backwards-compatible across ver
 
 ## Getting the API
 ```java
-ByteClans api = ByteClans.getAPI();
+final ByteClans api = ByteClans.getAPI();
 ```
 
 ---
