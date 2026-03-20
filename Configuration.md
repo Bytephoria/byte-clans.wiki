@@ -82,6 +82,7 @@ clan:
     max-members: 20
     pvp-mode: NO_DAMAGE
     invite-state: INVITE_ONLY
+    display: "<rainbow>{clan}</rainbow>"
   chat:
     clan-format: "<gray>[<gradient:gold:yellow>Clan</gradient>]</gray> {role_display} <gold>{player}</gold><gray>:</gray> <white>{message}"
 ```
@@ -93,6 +94,7 @@ clan:
 | `defaults.max-members` | Default member limit when a clan is created |
 | `defaults.pvp-mode` | Default PvP mode. Options: `NO_DAMAGE`, `SAFE_DAMAGE`, `FRIENDLY_FIRE` |
 | `defaults.invite-state` | Default invite state. Options: `OPENED`, `CLOSED`, `INVITE_ONLY` |
+| `defaults.display` | Default display name when a clan is created. Supports MiniMessage and Legacy formatting. Use `{clan}` as a placeholder for the clan name |
 | `chat.clan-format` | Format used for clan chat messages. Supports `{player}`, `{role_display}`, `{message}` |
 
 ---
