@@ -51,7 +51,7 @@ storage:
 ```yaml
 storage:
   h2:
-    file: storage/data
+    file: storage
 ```
 
 | Option | Description |
