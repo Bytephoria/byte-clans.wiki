@@ -9,7 +9,7 @@ This page explains all configuration files available in ByteClans.
 ### Storage
 ```yaml
 storage:
-  type: H2 # H2, MYSQL
+  type: H2 # H2, MYSQL, MARIADB
 ```
 
 | Option | Description |
