@@ -24,6 +24,7 @@ If the player is not in a clan, they return an empty string.
 | `%byteclans_clan_pvp-mode%` | Current PvP mode | `NO_DAMAGE` |
 | `%byteclans_clan_invite-state%` | Current invite state | `INVITE_ONLY` |
 | `%byteclans_clan_created-at%` | Clan creation date | `17/03/2026` |
+| `%byteclans_clan_points%` | Total points | '0'
 
 ---
 
@@ -39,6 +40,7 @@ If the player is not in a clan, they return an empty string.
 | `%byteclans_member_join-date%` | Date the player joined the clan | `17/03/2026` |
 | `%byteclans_member_last-seen%` | Last time the player was online | `17/03/2026 21:30:00` |
 | `%byteclans_member_chat-mode%` | Player's current chat mode | `CLAN` |
+| `%byteclans_member_has-permission_<CLAN_ACTION>%` | Check if member has a specified clan action permission | `true` |
 
 ---
 
