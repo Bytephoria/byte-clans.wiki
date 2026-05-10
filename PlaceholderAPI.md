@@ -25,6 +25,7 @@ If the player is not in a clan, they return an empty string.
 | `%byteclans_clan_invite-state%` | Current invite state | `INVITE_ONLY` |
 | `%byteclans_clan_created-at%` | Clan creation date | `17/03/2026` |
 | `%byteclans_clan_points%` | Total clan points | `0` |
+| `%byteclans_clan_display-cooldown%` | Whether the clan is on display cooldown | true |
 
 ---
 
