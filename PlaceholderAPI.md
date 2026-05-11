@@ -17,6 +17,8 @@ If the player is not in a clan, they return an empty string.
 | `%byteclans_clan_owner%` | Owner's username | `Steve` |
 | `%byteclans_clan_members%` | Current number of members | `8` |
 | `%byteclans_clan_max-members%` | Maximum member limit | `20` |
+| `%byteclans_clan_max-allies%` | Maximum allies limit | `5` |
+| `%byteclans_clan_max-enemies%` | Maximum enemies limit | `5` |
 | `%byteclans_clan_kills%` | Total clan kills | `142` |
 | `%byteclans_clan_deaths%` | Total clan deaths | `57` |
 | `%byteclans_clan_kdr%` | Kill/death ratio (2 decimal places) | `2.49` |
@@ -39,6 +41,9 @@ If the player is not in a clan, they return an empty string.
 | `%byteclans_member_role%` | Role ID as defined in `roles.yml` | `co-owner` |
 | `%byteclans_member_role-display%` | Role display name (supports color formatting) | `&6Co-Owner` |
 | `%byteclans_member_join-date%` | Date the player joined the clan | `17/03/2026` |
+| `%byteclans_member_kills%` | Total player kills while being in the clan | 25 |
+| `%byteclans_member_deaths%` | Total player deaths while being in the clan | 8 |
+| `%byteclans_member_kdr%` | Player kill/death ratio while being in the clan | 3.12 |
 | `%byteclans_member_last-seen%` | Last time the player was online | `17/03/2026 21:30:00` |
 | `%byteclans_member_chat-mode%` | Player's current chat mode | `CLAN` |
 | `%byteclans_member_has-permission_<CLAN_ACTION>%` | Checks whether the member has the specified clan action permission | `true` |
